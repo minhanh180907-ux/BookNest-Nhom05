@@ -1,0 +1,27 @@
+# BookNest – BẢN GIỮ NGUYÊN CODE GỐC, CHỈ THÊM ADMIN
+
+ZIP này được tạo trực tiếp từ `BookNest (2)(1).zip` do bạn cung cấp.
+
+## Cách cài
+1. Giải nén thư mục `BookNest` vào thư mục `xampp/htdocs/BookNest`.
+2. Bật Apache trong XAMPP. Bật MySQL nếu muốn xem danh sách khách hàng.
+3. Truy cập site Public: http://localhost/BookNest/home.php
+4. Truy cập Admin: http://localhost/BookNest/admin/
+5. Lần đầu mở Admin, hệ thống chuyển đến `admin/setup.php` để tạo email và mật khẩu quản trị (tối thiểu 10 ký tự).
+6. Đăng nhập. Menu Admin có: Dashboard, Sách & tồn kho, Danh mục, Khách hàng, Đơn hàng, xem trước.
+
+## Cam kết giữ nguyên
+- Các file gốc như `data.php`, `detail.php`, `home.php`, `config.php`, `header.php`, `cart.php`, `style.css`, ảnh... được copy nguyên văn, kiểm tra checksum SHA-256.
+- Chỉ thêm thư mục mới `admin` chứa PHP/CSS và kho dữ liệu `admin/storage`.
+- Không gắn nút Admin vào menu trang Public (vì như vậy phải sửa `header.php`, trái yêu cầu).
+
+## Giới hạn trung thực
+- Sửa/thêm/xóa sách, giá và tồn kho trong Admin LƯU Ở `admin/storage/books.json` và xem được tại Admin -> Xem trước.
+- Home, Listing, Detail và Cart gốc VẪN ĐỌC `data.php`. Để đồng bộ Admin -> site khách hàng, bắt buộc phải chỉnh ít nhất đường nạp dữ liệu của site Public; bản này KHÔNG làm vì bạn yêu cầu không thay code nào.
+- Đơn hàng của bản gốc lưu theo `$_SESSION`; Admin không thể xem đơn từ trình duyệt khác nếu không thay phần thanh toán.
+- Trang Khách hàng đọc MySQL hiện có qua `db.php`, không sửa database.
+
+## Bảo mật
+- Admin yêu cầu tài khoản riêng, mật khẩu băm bằng `password_hash`.
+- File cấu hình Admin lưu trong `admin/storage` và bị chặn HTTP qua `.htaccess` khi dùng Apache.
+- Nên xóa `admin/setup.php` sau khi tạo tài khoản hoặc chặn quyền truy cập nếu triển khai lên máy chủ công khai.
